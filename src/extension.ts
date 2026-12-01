@@ -9,6 +9,7 @@ import { Scratches } from "./scratches";
 import { Bookmarks } from "./bookmarks";
 import { LocalHistory } from "./localHistory";
 import { ChangelistsView } from "./vcs/changelists";
+import { TerminalButton } from "./terminalButton";
 
 export function activate(context: vscode.ExtensionContext) {
   const recent = new RecentFiles(context.workspaceState);
@@ -16,7 +17,7 @@ export function activate(context: vscode.ExtensionContext) {
   // Files Git still lists as conflicted are never auto-saved: a half-merged file must not overwrite the conflict.
   const conflicted = new Set<string>();
   const autoSave = new AutoSave((uri) => conflicted.has(uri.toString()));
-  context.subscriptions.push(recent, search, autoSave);
+  context.subscriptions.push(recent, search, autoSave, new TerminalButton());
 
   const cmd = (id: string, fn: (...args: any[]) => unknown) =>
     context.subscriptions.push(vscode.commands.registerCommand(id, fn));

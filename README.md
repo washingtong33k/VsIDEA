@@ -127,6 +127,13 @@ saves all files:
 Untitled files, excluded globs and files with unresolved Git conflicts are never saved
 automatically.
 
+### Terminal button
+
+A terminal button at the far left of the status bar, under the activity bar, shows or hides
+the terminal, like IntelliJ's Terminal tool window button. VS Code doesn't let extensions add
+buttons to the bottom of the activity bar (next to Accounts and Manage), so this is the closest
+spot. Hide it with `vsidea.statusBar.terminalButton`, or right-click the status bar.
+
 ### IntelliJ New UI file icons
 
 72 IntelliJ "New UI" file and folder icons, each in a light and a dark variant. Special folders
@@ -178,6 +185,7 @@ The commands are always available from the Command Palette and from Find Action.
 | `vsidea.localHistory.exclude` | `[]` | Extra globs never recorded (`node_modules`, `.git`, `out`, `dist` and `build` never are). |
 | `vsidea.shelf.removeAppliedShelves` | `true` | Delete a shelf once it is unshelved without conflicts. |
 | `vsidea.merge.offerOnConflict` | `true` | Offer to resolve conflicts when a merge, pull or rebase leaves them. |
+| `vsidea.statusBar.terminalButton` | `true` | Show the terminal button at the far left of the status bar. |
 
 ## Development
 
