@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/logo.png" alt="VsIDEA logo" width="160">
+</p>
+
 # VsIDEA — IntelliJ habits for VS Code
 
 [![CI](https://github.com/washingtong33k/VsIDEA/actions/workflows/ci.yml/badge.svg)](https://github.com/washingtong33k/VsIDEA/actions/workflows/ci.yml)
@@ -129,7 +133,7 @@ automatically.
 
 ### Terminal button
 
-A terminal button at the far left of the status bar, under the activity bar, shows or hides
+A **Terminal** button (icon and label) at the far left of the status bar, under the activity bar, shows or hides
 the terminal, like IntelliJ's Terminal tool window button. VS Code doesn't let extensions add
 buttons to the bottom of the activity bar (next to Accounts and Manage), so this is the closest
 spot. Hide it with `vsidea.statusBar.terminalButton`, or right-click the status bar.

@@ -8,3 +8,4 @@ tsconfig.json
 .vscode/**
 .vscode-test/**
 .github/**
+images/logo.png

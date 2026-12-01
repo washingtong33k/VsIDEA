@@ -12,7 +12,8 @@ export class TerminalButton implements vscode.Disposable {
 
   constructor() {
     this.item.name = "VsIDEA: Terminal";
-    this.item.text = "$(terminal)";
+    // A label as well as the icon: the icon alone is easy to miss next to the remote indicator.
+    this.item.text = "$(terminal) Terminal";
     this.item.tooltip = "Terminal: show or hide (⌃`)";
     this.item.command = "workbench.action.terminal.toggleTerminal";
     this.sub = vscode.workspace.onDidChangeConfiguration((e) => {

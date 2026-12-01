@@ -2,8 +2,13 @@
   "name": "vsidea",
   "displayName": "VsIDEA — IntelliJ habits for VS Code",
   "description": "IntelliJ habits for VS Code: Shift-Shift Search Everywhere, auto save, Run Anything, Local History, Shelve & Changelists, File Structure, bookmarks with mnemonics, scratch files, Resolve Conflicts and the IntelliJ New UI file icons.",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "publisher": "vsidea",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#1e1e1e",
+    "theme": "dark"
+  },
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
