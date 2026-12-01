@@ -1,0 +1,722 @@
+{
+  "name": "vsidea",
+  "displayName": "VsIDEA — IntelliJ habits for VS Code",
+  "description": "IntelliJ habits for VS Code: Shift-Shift Search Everywhere, auto save, Run Anything, Local History, Shelve & Changelists, File Structure, bookmarks with mnemonics, scratch files, Resolve Conflicts and the IntelliJ New UI file icons.",
+  "version": "0.3.0",
+  "publisher": "vsidea",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/washingtong33k/VsIDEA.git"
+  },
+  "homepage": "https://github.com/washingtong33k/VsIDEA#readme",
+  "bugs": {
+    "url": "https://github.com/washingtong33k/VsIDEA/issues"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Keymaps",
+    "SCM Providers",
+    "Themes",
+    "Other"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p .",
+    "watch": "tsc -watch -p .",
+    "test": "tsc -p . && node --test out/test/*.test.js",
+    "icons": "node scripts/fetch-icons.mjs",
+    "package": "vsce package --no-dependencies",
+    "test:integration": "tsc -p . && node out/test/integration/run.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^3.2.0",
+    "typescript": "^5.6.0"
+  },
+  "keywords": [
+    "intellij",
+    "idea",
+    "jetbrains",
+    "search everywhere",
+    "double shift",
+    "auto save",
+    "icons"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "vsidea.searchEverywhere",
+        "title": "Search Everywhere",
+        "category": "VSIDEA",
+        "icon": "$(search)"
+      },
+      {
+        "command": "vsidea.gotoClass",
+        "title": "Go to Class…",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.gotoFile",
+        "title": "Go to File…",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.gotoSymbol",
+        "title": "Go to Symbol…",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.findAction",
+        "title": "Find Action…",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.findText",
+        "title": "Find Text (Search Everywhere)…",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.searchEverywhere.nextTab",
+        "title": "Search Everywhere: Next Tab",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.searchEverywhere.previousTab",
+        "title": "Search Everywhere: Previous Tab",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.recentFiles",
+        "title": "Recent Files",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.recentFiles.toggleEdited",
+        "title": "Recent Files: Toggle Recently Edited",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.merge.resolveConflicts",
+        "title": "Git: Resolve Conflicts…",
+        "category": "VSIDEA",
+        "icon": "$(git-merge)"
+      },
+      {
+        "command": "vsidea.autoSave.toggle",
+        "title": "Toggle Auto Save (IDEA style)",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.runAnything",
+        "title": "Run Anything",
+        "category": "VSIDEA",
+        "icon": "$(play)"
+      },
+      {
+        "command": "vsidea.fileStructure",
+        "title": "File Structure",
+        "category": "VSIDEA",
+        "icon": "$(list-tree)"
+      },
+      {
+        "command": "vsidea.scratch.new",
+        "title": "New Scratch File",
+        "category": "VSIDEA",
+        "icon": "$(new-file)"
+      },
+      {
+        "command": "vsidea.scratch.delete",
+        "title": "Delete Scratch File",
+        "category": "VSIDEA",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "vsidea.scratch.rename",
+        "title": "Rename Scratch File",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.scratch.revealFolder",
+        "title": "Reveal Scratches Folder",
+        "category": "VSIDEA",
+        "icon": "$(folder-opened)"
+      },
+      {
+        "command": "vsidea.bookmark.toggle",
+        "title": "Toggle Bookmark",
+        "category": "VSIDEA",
+        "icon": "$(bookmark)"
+      },
+      {
+        "command": "vsidea.bookmark.toggleMnemonic",
+        "title": "Toggle Bookmark with Mnemonic",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.bookmark.show",
+        "title": "Show Bookmarks",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.bookmark.goto",
+        "title": "Go to Bookmark",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.localHistory.show",
+        "title": "Local History: Show History",
+        "category": "VSIDEA",
+        "icon": "$(history)"
+      },
+      {
+        "command": "vsidea.localHistory.putLabel",
+        "title": "Local History: Put Label",
+        "category": "VSIDEA",
+        "icon": "$(tag)"
+      },
+      {
+        "command": "vsidea.localHistory.recentChanges",
+        "title": "Local History: Recent Changes",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.changelist.new",
+        "title": "New Changelist",
+        "category": "VSIDEA",
+        "icon": "$(add)"
+      },
+      {
+        "command": "vsidea.changelist.moveTo",
+        "title": "Move to Another Changelist…",
+        "category": "VSIDEA",
+        "icon": "$(arrow-swap)"
+      },
+      {
+        "command": "vsidea.changelist.setActive",
+        "title": "Set Active Changelist",
+        "category": "VSIDEA",
+        "icon": "$(pass)"
+      },
+      {
+        "command": "vsidea.changelist.rename",
+        "title": "Rename Changelist",
+        "category": "VSIDEA"
+      },
+      {
+        "command": "vsidea.changelist.delete",
+        "title": "Delete Changelist",
+        "category": "VSIDEA",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "vsidea.changelist.commit",
+        "title": "Commit Changelist…",
+        "category": "VSIDEA",
+        "icon": "$(check)"
+      },
+      {
+        "command": "vsidea.changelist.refresh",
+        "title": "Refresh Changelists",
+        "category": "VSIDEA",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "vsidea.shelve",
+        "title": "Shelve Changes…",
+        "category": "VSIDEA",
+        "icon": "$(archive)"
+      },
+      {
+        "command": "vsidea.shelf.unshelve",
+        "title": "Unshelve",
+        "category": "VSIDEA",
+        "icon": "$(debug-step-out)"
+      },
+      {
+        "command": "vsidea.shelf.delete",
+        "title": "Delete Shelf",
+        "category": "VSIDEA",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "vsidea.shelf.showPatch",
+        "title": "Show Shelved Patch",
+        "category": "VSIDEA",
+        "icon": "$(diff)"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "vsidea.searchEverywhere",
+        "key": "shift shift"
+      },
+      {
+        "command": "vsidea.searchEverywhere.nextTab",
+        "key": "tab",
+        "when": "inQuickOpen && vsidea.searchEverywhereVisible"
+      },
+      {
+        "command": "vsidea.searchEverywhere.previousTab",
+        "key": "shift+tab",
+        "when": "inQuickOpen && vsidea.searchEverywhereVisible"
+      },
+      {
+        "command": "vsidea.findAction",
+        "mac": "cmd+shift+a",
+        "key": "ctrl+shift+a"
+      },
+      {
+        "command": "vsidea.recentFiles",
+        "mac": "cmd+e",
+        "key": "ctrl+e",
+        "when": "!vsidea.recentFilesVisible"
+      },
+      {
+        "command": "vsidea.recentFiles.toggleEdited",
+        "mac": "cmd+e",
+        "key": "ctrl+e",
+        "when": "vsidea.recentFilesVisible"
+      },
+      {
+        "command": "vsidea.gotoClass",
+        "mac": "cmd+o",
+        "key": "ctrl+n",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.gotoFile",
+        "mac": "cmd+shift+o",
+        "key": "ctrl+shift+n",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.gotoSymbol",
+        "mac": "cmd+alt+o",
+        "key": "ctrl+alt+shift+n",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.runAnything",
+        "key": "ctrl ctrl"
+      },
+      {
+        "command": "vsidea.fileStructure",
+        "mac": "cmd+f12",
+        "key": "ctrl+f12",
+        "when": "editorTextFocus && config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.bookmark.toggle",
+        "mac": "f3",
+        "key": "f11",
+        "when": "editorTextFocus && config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.bookmark.toggleMnemonic",
+        "mac": "alt+f3",
+        "key": "ctrl+f11",
+        "when": "editorTextFocus && config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.bookmark.show",
+        "mac": "cmd+f3",
+        "key": "shift+f11",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.bookmark.goto",
+        "key": "ctrl+0",
+        "args": "0",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.bookmark.goto",
+        "key": "ctrl+1",
+        "args": "1",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.bookmark.goto",
+        "key": "ctrl+2",
+        "args": "2",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.bookmark.goto",
+        "key": "ctrl+3",
+        "args": "3",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.bookmark.goto",
+        "key": "ctrl+4",
+        "args": "4",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.bookmark.goto",
+        "key": "ctrl+5",
+        "args": "5",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.bookmark.goto",
+        "key": "ctrl+6",
+        "args": "6",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.bookmark.goto",
+        "key": "ctrl+7",
+        "args": "7",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.bookmark.goto",
+        "key": "ctrl+8",
+        "args": "8",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.bookmark.goto",
+        "key": "ctrl+9",
+        "args": "9",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      },
+      {
+        "command": "vsidea.scratch.new",
+        "mac": "cmd+shift+n",
+        "key": "ctrl+alt+shift+insert",
+        "when": "config.vsidea.keymap.ideaShortcuts"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "vsidea.searchEverywhere.nextTab",
+          "when": "false"
+        },
+        {
+          "command": "vsidea.searchEverywhere.previousTab",
+          "when": "false"
+        },
+        {
+          "command": "vsidea.recentFiles.toggleEdited",
+          "when": "false"
+        },
+        {
+          "command": "vsidea.shelf.unshelve",
+          "when": "false"
+        },
+        {
+          "command": "vsidea.shelf.delete",
+          "when": "false"
+        },
+        {
+          "command": "vsidea.changelist.setActive",
+          "when": "false"
+        },
+        {
+          "command": "vsidea.changelist.rename",
+          "when": "false"
+        },
+        {
+          "command": "vsidea.changelist.delete",
+          "when": "false"
+        },
+        {
+          "command": "vsidea.scratch.delete",
+          "when": "false"
+        },
+        {
+          "command": "vsidea.scratch.rename",
+          "when": "false"
+        }
+      ],
+      "scm/resourceState/context": [
+        {
+          "command": "vsidea.changelist.moveTo",
+          "when": "scmProvider == git && scmResourceGroup != merge",
+          "group": "1_modification@5"
+        },
+        {
+          "command": "vsidea.shelve",
+          "when": "scmProvider == git && scmResourceGroup != merge",
+          "group": "1_modification@6"
+        }
+      ],
+      "scm/title": [
+        {
+          "command": "vsidea.merge.resolveConflicts",
+          "when": "scmProvider == git",
+          "group": "navigation"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "vsidea.localHistory.show",
+          "when": "resourceScheme == file && !explorerResourceIsFolder",
+          "group": "7_modification@2"
+        },
+        {
+          "command": "vsidea.changelist.moveTo",
+          "when": "resourceScheme == file && !explorerResourceIsFolder",
+          "group": "7_modification@3"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "vsidea.changelist.new",
+          "when": "view == vsidea.changelists",
+          "group": "navigation@1"
+        },
+        {
+          "command": "vsidea.shelve",
+          "when": "view == vsidea.changelists",
+          "group": "navigation@2"
+        },
+        {
+          "command": "vsidea.changelist.refresh",
+          "when": "view == vsidea.changelists",
+          "group": "navigation@3"
+        },
+        {
+          "command": "vsidea.shelve",
+          "when": "view == vsidea.shelf",
+          "group": "navigation@1"
+        },
+        {
+          "command": "vsidea.scratch.new",
+          "when": "view == vsidea.scratches",
+          "group": "navigation@1"
+        },
+        {
+          "command": "vsidea.scratch.revealFolder",
+          "when": "view == vsidea.scratches",
+          "group": "navigation@2"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "vsidea.changelist.commit",
+          "when": "view == vsidea.changelists && viewItem =~ /^vsidea\\.changelist(\\.active)?$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "vsidea.changelist.commit",
+          "when": "view == vsidea.changelists && viewItem =~ /^vsidea\\.changelist(\\.active)?$/",
+          "group": "1_list@1"
+        },
+        {
+          "command": "vsidea.changelist.setActive",
+          "when": "view == vsidea.changelists && viewItem == vsidea.changelist",
+          "group": "1_list@2"
+        },
+        {
+          "command": "vsidea.shelve",
+          "when": "view == vsidea.changelists && viewItem =~ /^vsidea\\.changelist/",
+          "group": "1_list@3"
+        },
+        {
+          "command": "vsidea.changelist.rename",
+          "when": "view == vsidea.changelists && viewItem =~ /^vsidea\\.changelist(\\.active)?$/",
+          "group": "2_edit@1"
+        },
+        {
+          "command": "vsidea.changelist.delete",
+          "when": "view == vsidea.changelists && viewItem =~ /^vsidea\\.changelist(\\.active)?$/",
+          "group": "2_edit@2"
+        },
+        {
+          "command": "vsidea.changelist.moveTo",
+          "when": "view == vsidea.changelists && viewItem == vsidea.changelistFile",
+          "group": "inline@1"
+        },
+        {
+          "command": "vsidea.changelist.moveTo",
+          "when": "view == vsidea.changelists && viewItem == vsidea.changelistFile",
+          "group": "1_file@1"
+        },
+        {
+          "command": "vsidea.localHistory.show",
+          "when": "view == vsidea.changelists && viewItem == vsidea.changelistFile",
+          "group": "1_file@3"
+        },
+        {
+          "command": "vsidea.shelf.unshelve",
+          "when": "view == vsidea.shelf && viewItem == vsidea.shelf",
+          "group": "inline@1"
+        },
+        {
+          "command": "vsidea.shelf.unshelve",
+          "when": "view == vsidea.shelf && viewItem == vsidea.shelf",
+          "group": "1_shelf@1"
+        },
+        {
+          "command": "vsidea.shelf.showPatch",
+          "when": "view == vsidea.shelf && viewItem == vsidea.shelf",
+          "group": "1_shelf@2"
+        },
+        {
+          "command": "vsidea.shelf.delete",
+          "when": "view == vsidea.shelf && viewItem == vsidea.shelf",
+          "group": "2_danger@1"
+        },
+        {
+          "command": "vsidea.scratch.rename",
+          "when": "view == vsidea.scratches && viewItem == vsidea.scratch",
+          "group": "1_edit@1"
+        },
+        {
+          "command": "vsidea.scratch.delete",
+          "when": "view == vsidea.scratches && viewItem == vsidea.scratch",
+          "group": "1_edit@2"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "vsidea.localHistory.show",
+          "when": "resourceScheme == file",
+          "group": "1_history"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "vsidea.bookmark.toggle",
+          "when": "editorTextFocus",
+          "group": "9_vsidea@1"
+        },
+        {
+          "command": "vsidea.localHistory.show",
+          "when": "resourceScheme == file",
+          "group": "9_vsidea@2"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "VSIDEA",
+      "properties": {
+        "vsidea.autoSave.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save files automatically, IntelliJ style (combines the triggers below)."
+        },
+        "vsidea.autoSave.onFrameDeactivation": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save all files when the VS Code window loses focus (IDEA: \"Save files when switching to a different application\")."
+        },
+        "vsidea.autoSave.idleSeconds": {
+          "type": "number",
+          "default": 15,
+          "minimum": 0,
+          "description": "Save all files after this many seconds without typing or moving the caret (IDEA: \"Save files if the IDE is idle for N seconds\"). 0 turns it off."
+        },
+        "vsidea.autoSave.onEditorSwitch": {
+          "type": "boolean",
+          "default": false,
+          "description": "Also save when switching to another editor tab."
+        },
+        "vsidea.autoSave.beforeRun": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save all files when a debug/run session starts."
+        },
+        "vsidea.autoSave.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Glob patterns (relative to the workspace, or file names) never saved automatically."
+        },
+        "vsidea.autoSave.showStatus": {
+          "type": "boolean",
+          "default": true,
+          "description": "Briefly show \"Saved N files\" in the status bar."
+        },
+        "vsidea.merge.offerOnConflict": {
+          "type": "boolean",
+          "default": true,
+          "description": "Offer to resolve conflicts when a merge, pull or rebase leaves them (opens VS Code's merge editor)."
+        },
+        "vsidea.keymap.ideaShortcuts": {
+          "type": "boolean",
+          "default": false,
+          "description": "Use the IntelliJ shortcuts that replace VS Code defaults: Go to Class/File/Symbol (⌘O ⌘⇧O ⌘⌥O · Ctrl+N Ctrl+Shift+N Ctrl+Alt+Shift+N), File Structure (⌘F12 · Ctrl+F12), Bookmarks (F3 ⌥F3 ⌘F3 Ctrl+0-9 · F11 Ctrl+F11 Shift+F11 Ctrl+0-9) and New Scratch File (⌘⇧N)."
+        },
+        "vsidea.localHistory.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Record a version of every file on save, on external change and before deletion."
+        },
+        "vsidea.localHistory.keepDays": {
+          "type": "number",
+          "default": 5,
+          "minimum": 1,
+          "description": "Keep Local History versions for this many days (the newest version of each file is always kept)."
+        },
+        "vsidea.localHistory.exclude": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Extra glob patterns never recorded (node_modules, .git, out, dist and build are always excluded)."
+        },
+        "vsidea.shelf.removeAppliedShelves": {
+          "type": "boolean",
+          "default": true,
+          "description": "Delete a shelf once it is unshelved without conflicts."
+        }
+      }
+    },
+    "iconThemes": [
+      {
+        "id": "vsidea-icons",
+        "label": "VSIDEA (IntelliJ New UI)",
+        "path": "./icons/vsidea-icon-theme.json"
+      }
+    ],
+    "views": {
+      "scm": [
+        {
+          "id": "vsidea.changelists",
+          "name": "Changelists",
+          "icon": "$(list-unordered)"
+        },
+        {
+          "id": "vsidea.shelf",
+          "name": "Shelf",
+          "icon": "$(archive)"
+        }
+      ],
+      "explorer": [
+        {
+          "id": "vsidea.scratches",
+          "name": "Scratches",
+          "icon": "$(notebook)"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "vsidea.shelf",
+        "contents": "Nothing shelved.\nShelve puts changes aside and reverts them; Unshelve brings them back.\n[Shelve Changes…](command:vsidea.shelve)"
+      },
+      {
+        "view": "vsidea.scratches",
+        "contents": "Scratch files live outside your projects and are shared by all of them.\n[New Scratch File](command:vsidea.scratch.new)"
+      }
+    ]
+  }
+}

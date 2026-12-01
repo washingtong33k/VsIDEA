@@ -1,0 +1,13 @@
+VsIDEA
+Copyright 2026 VsIDEA contributors
+
+Inspired by OpenIDEA (https://github.com/l0ng-ai/openidea), an IntelliJ-style IDE
+rebuilt in Rust, licensed under the Apache License 2.0.
+
+This product includes icons from the IntelliJ Platform
+(https://github.com/JetBrains/intellij-community, browsable at
+https://intellij-icons.jetbrains.design), Copyright 2000-2025 JetBrains s.r.o.
+and contributors, licensed under the Apache License 2.0 (icons/svg/).
+
+IntelliJ IDEA and JetBrains are trademarks of JetBrains s.r.o. This project is
+not affiliated with or endorsed by JetBrains or the OpenIDEA project.
